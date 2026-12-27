@@ -7,78 +7,67 @@
 <title>FREE FIRE ARENA</title>
 
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0b0e17;
-  color: white;
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#0b0e17;
+color:white;
 }
-header {
-  background: #171c2d;
-  padding: 20px;
-  text-align: center;
-  color: #ff9800;
+header{
+background:#171c2d;
+padding:20px;
+text-align:center;
+color:#ff9800;
 }
-nav {
-  background: #22283a;
-  padding: 12px;
-  text-align: center;
+nav{
+background:#22283a;
+padding:12px;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
 }
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 8px;
+nav a{
+color:white;
+text-decoration:none;
 }
-main {
-  max-width: 700px;
-  margin: auto;
-  padding: 15px;
+main{
+max-width:800px;
+margin:auto;
+padding:15px;
 }
-.card {
-  background: #171c2d;
-  padding: 20px;
-  border-radius: 12px;
-  margin: 15px 0;
+.card{
+background:#171c2d;
+padding:20px;
+border-radius:12px;
+margin:15px 0;
 }
-h2 {
-  color: #ff9800;
+h2{color:#ff9800}
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:8px;
+border:1px solid #555;
+background:#0b0e17;
+color:white;
 }
-input {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  box-sizing: border-box;
-  border-radius: 8px;
-  border: 1px solid #555;
-  background: #0b0e17;
-  color: white;
+button{
+width:100%;
+padding:13px;
+background:#ff9800;
+border:none;
+border-radius:8px;
+font-weight:bold;
+margin-top:10px;
+cursor:pointer;
 }
-button {
-  width: 100%;
-  padding: 13px;
-  background: #ff9800;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  margin-top: 10px;
-  cursor: pointer;
-}
-.green {
-  background: #16a34a;
-  color: white;
-}
-.hide {
-  display: none;
-}
-.notice {
-  color: #ffc107;
-  font-size: 14px;
-}
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #aaa;
-}
+.green{background:#16a34a;color:white}
+.blue{background:#2563eb;color:white}
+.hide{display:none}
+.notice{color:#ffc107;font-size:13px}
+footer{text-align:center;color:#aaa;padding:20px}
 </style>
 </head>
 
@@ -91,50 +80,58 @@ footer {
 
 <nav>
 <a href="#home">Home</a>
-<a href="#account">Login</a>
-<a href="#game">Game</a>
+<a href="#account">Register/Login</a>
+<a href="#game">Download Game</a>
+<a href="#tournaments">Tournaments</a>
+<a href="#results">Results</a>
 </nav>
 
 <main>
 
 <section class="card" id="home">
 <h2>WELCOME PLAYERS!</h2>
-<p>Join tournaments, collect coins and win!</p>
+<p>Join tournaments, collect coins and climb the leaderboard.</p>
+<p>Register your account and enter the Arena.</p>
 </section>
 
 <section class="card" id="account">
 
+<div id="register">
 <h2>📱 Player Registration</h2>
 
-<div id="register">
 <label>Player Name</label>
-<input id="name" placeholder="Enter your name">
+<input id="name" placeholder="Enter Player Name">
 
 <label>Mobile Number</label>
 <input id="phone" type="tel" maxlength="10"
-placeholder="10 digit mobile number">
+placeholder="10 Digit Mobile Number">
 
 <label>Free Fire UID</label>
-<input id="uid" placeholder="Enter Game UID">
+<input id="uid" placeholder="Game UID">
 
 <label>Create Password</label>
 <input id="pass" type="password"
-placeholder="Create password">
+placeholder="Create Password">
 
 <button onclick="register()">Create Account</button>
+
+<p>Already Registered?</p>
+<button class="blue" onclick="showLogin()">Login</button>
 </div>
 
 <div id="login" class="hide">
-<h2>Player Login</h2>
+<h2>🔐 Player Login</h2>
 
-<input id="loginphone" type="tel"
-placeholder="Mobile Number">
+<label>Mobile Number</label>
+<input id="loginPhone" type="tel" maxlength="10"
+placeholder="Registered Mobile Number">
 
-<input id="loginpass" type="password"
-placeholder="Password">
+<label>Password</label>
+<input id="loginPass" type="password"
+placeholder="Your Password">
 
 <button class="green" onclick="login()">Login</button>
-<button onclick="showRegister()">New Registration</button>
+<button class="blue" onclick="showRegister()">New Registration</button>
 </div>
 
 <p id="msg"></p>
@@ -142,18 +139,22 @@ placeholder="Password">
 <div id="dashboard" class="hide">
 <h2>🎮 Player Dashboard</h2>
 <p id="welcome"></p>
+<p id="playerUID"></p>
+<p>Account Status: Demo Active</p>
 
-<p>Your Free Fire Arena Account is Active.</p>
+<button class="green" onclick="location.href='#tournaments'">
+Enter Tournament
+</button>
 
-<a href="#game">
-<button class="green">Enter Tournament Area</button>
-</a>
+<button class="blue" onclick="location.href='#game'">
+Download Game
+</button>
 
 <button onclick="logout()">Logout</button>
 </div>
 
 <p class="notice">
-Demo Version: अभी अकाउंट इसी ब्राउज़र में सेव होगा।
+Demo Login: Account केवल इसी Browser में सेव होता है।
 असली OTP और सुरक्षित Login के लिए Supabase जरूरी है।
 </p>
 
@@ -161,19 +162,49 @@ Demo Version: अभी अकाउंट इसी ब्राउज़र �
 
 <section class="card" id="game">
 <h2>🎮 Download Game</h2>
-<p>अपने मोबाइल में Free Fire गेम इंस्टॉल करें।</p>
+<p>अपने Android मोबाइल में गेम इंस्टॉल करें।</p>
 
 <a href="https://play.google.com/store/search?q=Garena%20Free%20Fire&c=apps"
-target="_blank">
+target="_blank" rel="noopener">
 <button class="green">Download Game Android</button>
 </a>
 
-<h2>🏆 Tournaments</h2>
-<p>Solo Battle — Coming Soon</p>
-<p>Duo Battle — Coming Soon</p>
-<p>Squad Battle — Coming Soon</p>
+<p>iPhone के लिए App Store पर गेम की उपलब्धता चेक करें।</p>
 
-<h2>Leaderboard</h2>
+<a href="https://apps.apple.com/in/search?term=Garena%20Free%20Fire"
+target="_blank" rel="noopener">
+<button class="blue">App Store</button>
+</a>
+</section>
+
+<section class="card" id="tournaments">
+<h2>🏆 Tournaments</h2>
+
+<div class="card">
+<h3>Solo Battle</h3>
+<p>Entry: 100 Coins</p>
+<p>Status: Coming Soon</p>
+</div>
+
+<div class="card">
+<h3>Duo Battle</h3>
+<p>Entry: 100 Coins</p>
+<p>Status: Coming Soon</p>
+</div>
+
+<div class="card">
+<h3>Squad Battle</h3>
+<p>Entry: 100 Coins</p>
+<p>Status: Coming Soon</p>
+</div>
+
+<p class="notice">
+Tournament Entry को Live करने के लिए Server Verification जरूरी है।
+</p>
+</section>
+
+<section class="card" id="results">
+<h2>🥇 Leaderboard</h2>
 <p>Match Results Coming Soon</p>
 </section>
 
@@ -181,80 +212,96 @@ target="_blank">
 
 <footer>
 FREE FIRE ARENA © 2026
+<p>Unofficial community tournament website.</p>
 </footer>
 
 <script>
 
-function register() {
+function register(){
 
-let name = document.getElementById("name").value;
-let phone = document.getElementById("phone").value;
-let uid = document.getElementById("uid").value;
-let pass = document.getElementById("pass").value;
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let uid=document.getElementById("uid").value.trim();
+let pass=document.getElementById("pass").value;
 
-if (!name || !phone || !uid || !pass) {
-document.getElementById("msg").innerText =
-"Sabhi details bhariye!";
+if(!name||!phone||!uid||!pass){
+msg("सभी Details भरें!");
 return;
 }
 
-if (!/^[0-9]{10}$/.test(phone)) {
-document.getElementById("msg").innerText =
-"10 digit mobile number bhariye!";
+if(!/^[0-9]{10}$/.test(phone)){
+msg("10 Digit Mobile Number भरें!");
 return;
 }
 
-let user = {
-name: name,
-phone: phone,
-uid: uid,
-pass: pass
-};
-
-localStorage.setItem("ffa_user", JSON.stringify(user));
-
-document.getElementById("msg").innerText =
-"Registration successful! Ab Login karein.";
-
-document.getElementById("register").classList.add("hide");
-document.getElementById("login").classList.remove("hide");
-
-document.getElementById("loginphone").value = phone;
+if(pass.length<6){
+msg("Password कम से कम 6 अक्षर का रखें!");
+return;
 }
 
-function login() {
+let users=JSON.parse(localStorage.getItem("ffa_users")||"[]");
 
-let user = JSON.parse(localStorage.getItem("ffa_user"));
+if(users.some(u=>u.phone===phone)){
+msg("यह Mobile पहले से Registered है!");
+return;
+}
 
-let phone = document.getElementById("loginphone").value;
-let pass = document.getElementById("loginpass").value;
+users.push({name,phone,uid,pass});
 
-if (user && user.phone === phone && user.pass === pass) {
+localStorage.setItem("ffa_users",JSON.stringify(users));
+
+msg("Registration Successful! अब Login करें।");
+
+showLogin();
+
+document.getElementById("loginPhone").value=phone;
+}
+
+function login(){
+
+let users=JSON.parse(localStorage.getItem("ffa_users")||"[]");
+
+let phone=document.getElementById("loginPhone").value.trim();
+let pass=document.getElementById("loginPass").value;
+
+let user=users.find(u=>u.phone===phone&&u.pass===pass);
+
+if(!user){
+msg("Mobile Number या Password गलत है!");
+return;
+}
+
+localStorage.setItem("ffa_current",phone);
 
 document.getElementById("login").classList.add("hide");
+document.getElementById("register").classList.add("hide");
 document.getElementById("dashboard").classList.remove("hide");
 
-document.getElementById("welcome").innerText =
-"Welcome " + user.name;
+document.getElementById("welcome").innerText="Welcome "+user.name;
+document.getElementById("playerUID").innerText="Free Fire UID: "+user.uid;
 
-document.getElementById("msg").innerText =
-"Login Successful!";
-
-} else {
-
-document.getElementById("msg").innerText =
-"Mobile ya Password galat hai!";
-}
+msg("Login Successful!");
 }
 
-function logout() {
+function logout(){
+localStorage.removeItem("ffa_current");
 document.getElementById("dashboard").classList.add("hide");
+showLogin();
+msg("Logout Successful!");
+}
+
+function showLogin(){
+document.getElementById("register").classList.add("hide");
 document.getElementById("login").classList.remove("hide");
 }
 
-function showRegister() {
-document.getElementById("register").classList.remove("hide");
+function showRegister(){
 document.getElementById("login").classList.add("hide");
+document.getElementById("register").classList.remove("hide");
+}
+
+function msg(text){
+document.getElementById("msg").innerText=text;
 }
 
 </script>
