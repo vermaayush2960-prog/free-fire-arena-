@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131e">
+<title>FREE FIRE ARENA — Your Battle. Your Victory.</title>
+<style>
+:root{--bg:#0b0e17;--panel:#171c2d;--panel2:#20263a;--orange:#ff5428;--gold:#ffbd59;--text:#f7f8fc;--muted:#aeb5c8;--line:#30374d;--green:#39d98a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#1b2032,#111522);border-bottom:1px solid var(--line);padding:22px 16px 18px;text-align:center}
+.brand{font-weight:900;letter-spacing:1px;font-size:clamp(25px,6vw,42px);color:var(--orange)}.tag{margin:7px 0 0;color:#e8eaf1;letter-spacing:1px}
+nav{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:13px;background:#111522;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav a{color:#f7f8fc;text-decoration:none;padding:8px 12px;border-radius:20px;background:#242b40;font-size:13px}
+main{max-width:1050px;margin:auto;padding:20px 14px 55px}.hero{background:linear-gradient(120deg,#242b43,#171c2d);border:1px solid var(--line);border-radius:20px;padding:27px 22px;margin:10px 0 20px}
+.hero h1{font-size:clamp(27px,6vw,43px);margin:0 0 8px}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);margin:0 0 18px}
+.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;background:var(--orange);color:white;cursor:pointer;text-decoration:none;display:inline-block}.btn.secondary{background:#303951}.btn.green{background:#168b5a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}.card h2,.card h3{margin:0 0 14px;color:var(--gold)}.muted{color:var(--muted)}.bigcoin{font-size:32px;font-weight:900;color:var(--gold)}
+label{display:block;color:#dce0eb;font-size:14px;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #3a435d;border-radius:11px;background:#0f1422;color:white;padding:13px;font:inherit}input:focus,textarea:focus,select:focus{outline:2px solid var(--orange);border-color:transparent}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.stat{background:#111725;border:1px solid var(--line);padding:13px;border-radius:13px}.stat strong{display:block;font-size:22px;color:var(--gold)}
+.qr{width:min(100%,290px);display:block;margin:12px auto;background:white;border-radius:12px;padding:8px}.notice{border-left:4px solid var(--gold);padding:10px 12px;background:#282235;border-radius:8px;color:#e8e4f2;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--gold)}
+.pill{display:inline-block;border-radius:20px;background:#29334a;padding:5px 9px;font-size:12px;color:#dfe5f5}.status{color:var(--gold)}.hide{display:none!important}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line);font-size:13px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#202941;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 5px 25px #0008;z-index:20;max-width:90%;text-align:center}
+@media(min-width:700px){.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{margin:16px 0}}
+</style>
+</head>
+<body>
+<header><div class="brand">🔥 FREE FIRE ARENA</div><div class="tag">YOUR BATTLE. YOUR VICTORY.</div></header>
+<nav>
+<a href="#home">Home</a><a href="#account">Login / Account</a><a href="#register">Register</a><a href="#wallet">Coin Wallet</a><a href="#tournaments">Tournaments</a><a href="#leaderboard">Leaderboard</a><a href="#admin">Admin</a>
+</nav>
+<main>
+<section class="hero" id="home">
+<h1>WELCOME <span>PLAYERS!</span></h1><p>Join tournaments, collect coins and climb the leaderboard.</p>
+<div class="row"><div class="stat"><span class="muted">Your Coin Balance</span><strong id="heroCoins">0 🪙</strong></div><div class="stat"><span class="muted">Entry Package</span><strong>100 Coins / ₹100</strong></div></div>
+<p style="margin-top:18px"><a class="btn" href="#register">Register Now</a> <a class="btn secondary" href="#wallet">Buy Coins</a></p>
+</section>
+<section class="card" id="account">
+<h2>📱 Mobile Registration & Login</h2>
+<p class="notice">यह अभी UI preview है: मोबाइल नंबर से अकाउंट इस ब्राउज़र में सेव होगा। असली SMS OTP और सुरक्षित लॉगिन चालू करने के लिए Supabase Phone Auth सेटअप करना होगा।</p>
+<div id="authCreate">
+<label>Player Name</label><input id="authName" maxlength="40" placeholder="Enter your name">
+<label>Mobile Number (India)</label><input id="authPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+<label>Create 4-digit demo PIN</label><input id="authPin" type="password" inputmode="numeric" maxlength="4" placeholder="Choose PIN">
+<button class="btn" id="createAccount" style="width:100%;margin-top:12px">Create Account (Preview)</button>
+</div>
+<div id="authLogin" class="hide">
+<label>Registered Mobile Number</label><input id="loginPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+<label>Demo PIN</label><input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN">
+<button class="btn green" id="doLogin" style="width:100%;margin-top:12px">Login</button>
+</div>
+<p id="authMsg" class="muted"></p>
+<div id="playerDash" class="hide stat">
+<h3>👤 Player Dashboard</h3><p id="dashWelcome"></p><p>आपका अकाउंट इस डिवाइस पर Login है।</p>
+<a class="btn secondary" href="#tournaments">View Tournaments</a>
+<a class="btn green" href="https://play.google.com/store/search?q=Garena%20Free%20Fire&c=apps" target="_blank" rel="noopener">Download Game (Android)</a>
+<button class="btn secondary" id="logout" style="margin-top:10px">Logout</button>
+</div>
+</section>
+\n<div class="two">
+<section class="card" id="register">
+<h2>📝 Player Registration</h2>
+<form id="registerForm">
+<label>Player Name</label><input id="playerName" required maxlength="40" placeholder="Enter player name">
+<label>Free Fire UID</label><input id="playerUid" required inputmode="numeric" maxlength="20" placeholder="Enter Free Fire UID">
+<label>Team Name</label><input id="teamName" maxlength="40" placeholder="Enter team name">
+<label>WhatsApp Number</label><input id="whatsapp" inputmode="tel" maxlength="15" placeholder="10-digit mobile number">
+<button class="btn" style="width:100%;margin-top:15px">Submit Registration</button>
+</form><p class="muted" id="registerMsg"></p>
+</section>
+<section class="card" id="wallet">
+<h2>🪙 Coin Wallet</h2>
+<div class="bigcoin" id="walletCoins">0 Coins</div><p class="muted">Coin package: <b>₹100 = 100 Coins</b></p>
+<div class="notice">Payment करने से पहले QR को PhonePe से scan करें। Payment करने के बाद UTR / Transaction ID भरें। Coins admin verification के बाद ही जोड़े जाएंगे।</div>
+<img class="qr" src="assets/phonepe-qr.webp" alt="PhonePe UPI QR Code">
+<p style="text-align:center"><b>UPI ID</b><br><span id="upiText">9005353239faizabad1993@axl</span></p>
+<button class="btn secondary" id="copyUpi" style="width:100%">Copy UPI ID</button>
+<form id="paymentForm">
+<label>Player Name</label><input id="payName" required placeholder="Registered player name">
+<label>Payment Amount (₹)</label><input id="payAmount" type="number" min="100" step="1" value="100" required>
+<label>UTR / Transaction ID</label><input id="utr" required minlength="6" maxlength="30" placeholder="Enter payment UTR">
+<button class="btn" style="width:100%;margin-top:12px">Submit Payment for Verification</button>
+</form><p class="muted" id="paymentMsg"></p>
+</section>
+</div>
+<section class="card" id="tournaments">
+<h2>🎮 Upcoming Tournaments</h2>
+<div class="grid">
+<div class="stat"><span class="pill">Coming Soon</span><h3>Solo Battle</h3><p class="muted">Entry: 100 Coins</p><button class="btn secondary" onclick="joinTournament('Solo Battle')">Join Tournament</button></div>
+<div class="stat"><span class="pill">Coming Soon</span><h3>Duo Battle</h3><p class="muted">Entry: 100 Coins</p><button class="btn secondary" onclick="joinTournament('Duo Battle')">Join Tournament</button></div>
+<div class="stat"><span class="pill">Coming Soon</span><h3>Squad Battle</h3><p class="muted">Entry: 100 Coins</p><button class="btn secondary" onclick="joinTournament('Squad Battle')">Join Tournament</button></div>
+</div><p class="notice" style="margin-top:14px">Tournament join, coin deduction, prize distribution और Room ID/Password को live करने के लिए secure server-side verification जरूरी है।</p>
+</section>
+<section class="card" id="leaderboard">
+<h2>🏆 Leaderboard</h2><div id="leaderboardArea" class="muted">Tournament results coming soon.</div>
+</section>
+<section class="card" id="admin">
+<h2>🔐 Admin Review (Demo)</h2>
+<p class="muted">Demo PIN: <b>2468</b>. यह केवल इस browser में local preview है; public website पर इसे secure admin login न मानें।</p>
+<label>Admin Demo PIN</label><input id="adminPin" type="password" placeholder="Enter demo PIN">
+<button class="btn secondary" id="adminLogin">Open Demo Admin</button>
+<div id="adminArea" class="hide">
+<h3 style="margin-top:20px">Pending Payments</h3><div id="pendingArea"></div>
+<h3 style="margin-top:20px">Room Details (Demo)</h3>
+<label>Tournament</label><input id="roomTournament" placeholder="Tournament name">
+<div class="row"><div><label>Room ID</label><input id="roomId" placeholder="Room ID"></div><div><label>Password</label><input id="roomPass" placeholder="Room Password"></div></div>
+<button class="btn" id="saveRoom">Save Room Details (local demo)</button><p id="roomMsg" class="muted"></p>
+</div>
+</section>
+<section class="card">
+<h2>📲 WhatsApp Support</h2><p class="muted">Registration और payment से जुड़े सवालों के लिए admin से संपर्क करें। अपना support WhatsApp number जोड़ने के बाद यह button activate करें।</p>
+<button class="btn secondary" onclick="toast('Admin WhatsApp number अभी configure नहीं किया गया है।')">Contact Admin</button>
+</section>
+</main>
+<footer>© 2026 FREE FIRE ARENA · Unofficial community tournament website. Not affiliated with Garena.</footer>
+<div id="toast" class="toast hide"></div>
+<script>
+const UPI='9005353239faizabad1993@axl';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('ffa_'+k))??d}catch{return d}};
+const set=(k,v)=>localStorage.setItem('ffa_'+k,JSON.stringify(v));
+const moneyCoins=amount=>Math.floor(Number(amount));
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hide');setTimeout(()=>t.classList.add('hide'),2800)}
+function refresh(){let coins=get('coins',0);document.getElementById('walletCoins').textContent=coins+' Coins';document.getElementById('heroCoins').textContent=coins+' 🪙';renderPending()}
+document.getElementById('copyUpi').onclick=async()=>{try{await navigator.clipboard.writeText(UPI);toast('UPI ID copied')}catch{toast('UPI ID: '+UPI)}};
+document.getElementById('registerForm').onsubmit=e=>{e.preventDefault();let p={name:playerName.value.trim(),uid:playerUid.value.trim(),team:teamName.value.trim(),whatsapp:whatsapp.value.trim()};let a=get('players',[]);a.push(p);set('players',a);registerMsg.textContent='Demo registration saved in this browser.';e.target.reset()};
+document.getElementById('paymentForm').onsubmit=e=>{e.preventDefault();let amount=Number(payAmount.value);if(amount<100){paymentMsg.textContent='Minimum demo package is ₹100.';return}let arr=get('payments',[]);if(arr.some(x=>x.utr.toLowerCase()===utr.value.trim().toLowerCase())){paymentMsg.textContent='This UTR has already been submitted in this browser.';return}arr.push({name:payName.value.trim(),amount,coins:moneyCoins(amount),utr:utr.value.trim(),status:'Pending',date:new Date().toLocaleString()});set('payments',arr);paymentMsg.textContent='Payment request saved for demo admin review. Coins are not added yet.';e.target.reset();refresh()};
+document.getElementById('adminLogin').onclick=()=>{if(adminPin.value==='2468'){adminArea.classList.remove('hide');renderPending()}else toast('Incorrect demo PIN')};
+function renderPending(){let a=get('payments',[]),box=document.getElementById('pendingArea');if(!box)return;let pending=a.map((p,i)=>({...p,i})).filter(p=>p.status==='Pending');box.innerHTML=pending.length?'':'<p class="muted">No pending demo payments.</p>';pending.forEach(p=>{let d=document.createElement('div');d.className='stat';d.style.margin='10px 0';d.innerHTML=`<b>${esc(p.name)}</b> · ₹${p.amount} · ${p.coins} Coins<br><small class="muted">UTR: ${esc(p.utr)} · ${esc(p.date)}</small><br><button class="btn green" style="margin-top:10px">Approve (demo)</button>`;d.querySelector('button').onclick=()=>{let all=get('payments',[]);if(all[p.i].status!=='Pending')return;all[p.i].status='Approved';set('payments',all);set('coins',get('coins',0)+p.coins);renderPending();refresh();toast('Demo approval: coins credited in this browser')};box.appendChild(d)})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.joinTournament=name=>toast('Demo only: secure tournament entry and coin deduction are not enabled.');
+document.getElementById('saveRoom').onclick=()=>{set('room',{tournament:roomTournament.value,id:roomId.value,password:roomPass.value});roomMsg.textContent='Room details saved locally for preview only.'};
+refresh();
+</script>
+</body></html>
